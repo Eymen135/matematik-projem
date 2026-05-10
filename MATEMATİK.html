@@ -1,0 +1,806 @@
+<html>
+<head>
+<title>Matematik Quiz</title>
+<HTA:APPLICATION APPLICATIONNAME="MatematikQuiz" BORDER="thick" BORDERSTYLE="normal" MAXIMIZEBUTTON="yes" MINIMIZEBUTTON="yes" SCROLL="auto" SINGLEINSTANCE="yes" SYSMENU="yes" WINDOWSTATE="maximize"/>
+<meta http-equiv="X-UA-Compatible" content="IE=9"/>
+<style>
+body{font-family:Segoe UI,Tahoma,Arial,sans-serif;background:#0b0b1e;color:#ddd;text-align:center;margin:0;padding:0;}
+.e{display:none;width:100%;padding:0;}
+.kutu{width:420px;margin:60px auto 0 auto;background:#141428;border:1px solid #2a2a50;border-radius:16px;padding:38px 42px;}
+.logo{font-size:52px;}
+.baslik{font-size:28px;color:#b388ff;margin:6px 0 2px 0;}
+.altb{font-size:11px;color:#555;letter-spacing:3px;margin-bottom:26px;}
+.tablar{width:100%;margin-bottom:24px;background:#0a0a1a;border:1px solid #222;border-radius:8px;}
+.tablar td{width:50%;padding:10px 0;font-size:13px;font-weight:bold;color:#555;cursor:pointer;letter-spacing:1px;}
+.tablar td.ak{background:#7c3aed;color:#fff;border-radius:8px;}
+.alan{margin-bottom:14px;text-align:left;}
+.alan label{display:block;font-size:11px;color:#777;margin-bottom:5px;letter-spacing:1px;}
+.alan input{width:92%;padding:11px 14px;background:#0a0a1a;border:2px solid #252545;border-radius:9px;color:#ddd;font-size:14px;}
+.btn{display:inline-block;padding:12px 28px;border:none;border-radius:10px;font-size:14px;font-weight:bold;cursor:pointer;color:#fff;margin:4px;}
+.bmor{background:#7c3aed;width:94%;}
+.bmav{background:#0891b2;width:94%;}
+.bkrm{background:#dc2626;}
+.mesaj{margin-top:12px;font-size:12px;min-height:16px;}
+.hata{color:#f87171;}.ok2{color:#4ade80;}
+.ust{width:100%;background:#101025;border-bottom:1px solid #1e1e40;padding:12px 24px;text-align:left;}
+.ust table{width:100%;}
+.av{display:inline-block;width:38px;height:38px;line-height:38px;border-radius:50%;background:#7c3aed;color:#fff;font-weight:bold;font-size:16px;text-align:center;vertical-align:middle;margin-right:10px;}
+.ka{font-size:15px;font-weight:bold;color:#aaa;vertical-align:middle;}
+.cik{float:right;padding:8px 18px;background:#2a1020;border:1px solid #5a2040;border-radius:8px;color:#f87171;font-size:12px;font-weight:bold;cursor:pointer;}
+.orta{margin:50px auto 0 auto;text-align:center;}
+.micon{font-size:70px;}
+.mt{font-size:38px;font-weight:900;color:#b388ff;margin:4px 0;letter-spacing:2px;}
+.ms{font-size:11px;color:#444;letter-spacing:3px;margin-bottom:38px;}
+.mb{display:block;width:280px;margin:0 auto 14px auto;padding:17px 0;border:none;border-radius:13px;font-size:17px;font-weight:800;cursor:pointer;color:#fff;letter-spacing:2px;}
+.mb:hover{opacity:0.85;}
+.mb1{background:#7c3aed;}.mb2{background:#0891b2;}.mb3{background:#dc2626;}
+.geri{display:inline-block;padding:8px 18px;background:#1a1a35;border:1px solid #2a2a50;border-radius:8px;color:#b388ff;font-size:13px;font-weight:bold;cursor:pointer;margin-bottom:20px;}
+.pt{font-size:28px;color:#b388ff;font-weight:700;margin-bottom:6px;}
+.pd{font-size:12px;color:#555;margin-bottom:26px;letter-spacing:1px;}
+.kk{display:inline-block;width:190px;margin:9px;background:#141428;border:1px solid #252545;border-radius:15px;padding:24px 14px;cursor:pointer;text-align:center;vertical-align:top;}
+.kk:hover{border-color:#7c3aed;background:#1a1a35;}
+.kk .ki{font-size:40px;display:block;margin-bottom:10px;}
+.kk .kn{font-size:13px;font-weight:600;color:#bbb;}
+.zk{display:inline-block;width:210px;margin:12px;background:#141428;border-radius:17px;padding:32px 18px;cursor:pointer;text-align:center;vertical-align:top;}
+.zk:hover{opacity:0.85;}
+.z1{border:2px solid #166534;}.z1:hover{border-color:#22c55e;}
+.z2{border:2px solid #854d0e;}.z2:hover{border-color:#eab308;}
+.z3{border:2px solid #7f1d1d;}.z3:hover{border-color:#ef4444;}
+.zk .zi{font-size:44px;display:block;margin-bottom:10px;}
+.zk .zn{font-size:20px;font-weight:800;color:#ddd;margin-bottom:4px;}
+.zk .zd{font-size:13px;color:#777;}
+.zk .zp{font-size:10px;color:#555;margin-top:4px;}
+.qw{width:650px;margin:24px auto 0 auto;text-align:left;}
+.qust{width:100%;margin-bottom:12px;}
+.qust td{font-size:14px;color:#888;}
+.qust .qs2{text-align:right;color:#b388ff;font-weight:bold;}
+.qbar{width:100%;height:6px;background:#1a1a30;border-radius:3px;margin-bottom:10px;overflow:hidden;}
+.qbar div{height:100%;background:#7c3aed;border-radius:3px;}
+.canbar{text-align:center;margin-bottom:20px;font-size:22px;letter-spacing:4px;}
+.qc{background:#141428;border:1px solid #252545;border-radius:18px;padding:30px;}
+.qq{font-size:18px;color:#e0e0e0;margin-bottom:24px;line-height:1.8;}
+.qo{display:block;width:94%;padding:14px 18px;margin-bottom:10px;background:#0d0d1e;border:2px solid #252545;border-radius:11px;color:#ccc;font-size:15px;cursor:pointer;text-align:left;}
+.qo:hover{border-color:#7c3aed;background:#151530;}
+.qo.d{border-color:#22c55e;background:#0a2a15;color:#4ade80;font-weight:bold;cursor:default;}
+.qo.y{border-color:#ef4444;background:#2a0a0a;color:#f87171;font-weight:bold;cursor:default;}
+.qo.k{cursor:default;opacity:0.55;}
+.qo.k:hover{border-color:#252545;background:#0d0d1e;color:#ccc;}
+.qo.d:hover{border-color:#22c55e;background:#0a2a15;color:#4ade80;}
+.qo.y:hover{border-color:#ef4444;background:#2a0a0a;color:#f87171;}
+.sk{width:440px;margin:50px auto 0 auto;background:#141428;border:1px solid #252545;border-radius:20px;padding:42px;text-align:center;}
+.sk .se{font-size:64px;display:block;margin-bottom:10px;}
+.sk .sh{font-size:28px;color:#b388ff;font-weight:800;margin-bottom:10px;}
+.sk .sp{font-size:50px;color:#c084fc;font-weight:900;margin-bottom:6px;}
+.sk .sd{font-size:13px;color:#666;margin-bottom:26px;line-height:1.8;}
+.stb{width:540px;margin:0 auto;background:#141428;border:1px solid #252545;border-radius:13px;overflow:hidden;}
+.stb table{width:100%;border-collapse:collapse;}
+.stb th{background:#7c3aed;color:#fff;padding:11px;font-size:12px;letter-spacing:1px;}
+.stb td{padding:11px;border-bottom:1px solid #1e1e3a;font-size:13px;}
+.stb .sn{width:50px;text-align:center;font-weight:bold;}
+.stb .sa{text-align:left;}
+.stb .st2{text-align:center;font-size:11px;color:#888;}
+.stb .sp2{text-align:center;font-weight:bold;color:#c084fc;}
+.sbos{padding:26px;color:#555;font-size:14px;}
+.salt{margin-top:20px;padding:10px;}
+.salt input{padding:10px 14px;background:#0a0a1a;border:2px solid #252545;border-radius:8px;color:#ddd;font-size:13px;width:145px;text-align:center;margin:4px;}
+.salt .lbl{font-size:12px;color:#777;margin-bottom:6px;display:block;}
+</style>
+</head>
+<body>
+
+<div class="e" id="E0">
+<div class="kutu">
+<span class="logo">&#128218;</span>
+<div class="baslik">Matematik Quiz</div>
+<div class="altb">7. SINIF - 2. DONEM</div>
+<table class="tablar" cellspacing="0"><tr><td class="ak" id="T0" onclick="stab(0)">GIRIS YAP</td><td id="T1" onclick="stab(1)">KAYIT OL</td></tr></table>
+<div id="F0">
+<div class="alan"><label>KULLANICI ADI</label><input type="text" id="LU"/></div>
+<div class="alan"><label>SIFRE</label><input type="password" id="LP"/></div>
+<div class="btn bmor" onclick="giris()">GIRIS YAP</div>
+</div>
+<div id="F1" style="display:none">
+<div class="alan"><label>KULLANICI ADI</label><input type="text" id="RU"/></div>
+<div class="alan"><label>SIFRE</label><input type="password" id="RP"/></div>
+<div class="alan"><label>SIFRE TEKRAR</label><input type="password" id="RP2"/></div>
+<div class="btn bmav" onclick="kayit()">KAYIT OL</div>
+</div>
+<div class="mesaj" id="MSJ"></div>
+</div>
+</div>
+
+<div class="e" id="E1">
+<div class="ust"><table><tr><td><span class="av" id="A1">?</span><span class="ka" id="K1">-</span></td><td style="text-align:right"><span class="cik" onclick="cikApp()">X OYUNDAN CIK</span></td></tr></table></div>
+<div class="orta">
+<div class="micon">&#127919;</div>
+<div class="mt">MATEMATiK QUiZ</div>
+<div class="ms">7. SINIF - 2. DONEM</div>
+<div class="mb mb1" onclick="gKonu()">&#9654; BASLA</div>
+<div class="mb mb2" onclick="gSira()">&#127942; SIRALAMA</div>
+<div class="mb mb3" onclick="hesapCik()">&#10140; HESAPTAN CIK</div>
+</div>
+</div>
+
+<div class="e" id="E2">
+<div class="ust"><table><tr><td><span class="av" id="A2">?</span><span class="ka" id="K2">-</span></td><td style="text-align:right"><span class="cik" onclick="cikApp()">X OYUNDAN CIK</span></td></tr></table></div>
+<div class="orta">
+<span class="geri" onclick="gMenu()">&#9664; Geri</span><br/>
+<div class="pt">Konu Sec</div>
+<div class="pd">Bir konu secin</div>
+<div id="KG"></div>
+</div>
+</div>
+
+<div class="e" id="E3">
+<div class="ust"><table><tr><td><span class="av" id="A3">?</span><span class="ka" id="K3">-</span></td><td style="text-align:right"><span class="cik" onclick="cikApp()">X OYUNDAN CIK</span></td></tr></table></div>
+<div class="orta">
+<span class="geri" onclick="gKonu()">&#9664; Geri</span><br/>
+<div class="pt" id="ZT">Zorluk Sec</div>
+<div class="pd">Zorluk seviyesini secin</div>
+<div class="zk z1" onclick="basla('easy')"><span class="zi">&#11088;</span><div class="zn">KOLAY</div><div class="zd">10 Soru - 3 Can</div><div class="zp">Dogru basi 5 puan</div></div>
+<div class="zk z2" onclick="basla('medium')"><span class="zi">&#128293;</span><div class="zn">ORTA</div><div class="zd">15 Soru - 2 Can</div><div class="zp">Dogru basi 10 puan</div></div>
+<div class="zk z3" onclick="basla('hard')"><span class="zi">&#9889;</span><div class="zn">ZOR</div><div class="zd">20 Soru - 1 Can</div><div class="zp">Dogru basi 15 puan</div></div>
+</div>
+</div>
+
+<div class="e" id="E4">
+<div class="ust"><table><tr><td><span class="av" id="A4">?</span><span class="ka" id="K4">-</span></td><td style="text-align:right"><span class="cik" onclick="cikApp()">X OYUNDAN CIK</span></td></tr></table></div>
+<div class="qw">
+<table class="qust" style="width:100%"><tr><td id="QP">Soru 1/10</td><td class="qs2" id="QSC">Puan: 0</td></tr></table>
+<div class="qbar"><div id="QF" style="width:0%"></div></div>
+<div class="canbar" id="CANB"></div>
+<div class="qc">
+<div class="qq" id="QQ">Soru?</div>
+<div id="QO"></div>
+</div>
+</div>
+</div>
+
+<div class="e" id="E5">
+<div class="ust"><table><tr><td><span class="av" id="A5">?</span><span class="ka" id="K5">-</span></td><td style="text-align:right"><span class="cik" onclick="cikApp()">X OYUNDAN CIK</span></td></tr></table></div>
+<div class="sk">
+<span class="se" id="RE">&#127942;</span>
+<div class="sh" id="RH">Tebrikler!</div>
+<div class="sp" id="RPT">0</div>
+<div class="sd" id="RD">Detay</div>
+<span class="btn bmor" onclick="gMenu()">ANA MENU</span>
+<span class="btn bmav" onclick="gKonu()">TEKRAR OYNA</span>
+</div>
+</div>
+
+<div class="e" id="E7">
+<div class="ust"><table><tr><td><span class="av" id="A7">?</span><span class="ka" id="K7">-</span></td><td style="text-align:right"><span class="cik" onclick="cikApp()">X OYUNDAN CIK</span></td></tr></table></div>
+<div class="sk">
+<span class="se">&#128148;</span>
+<div class="sh" style="color:#f87171;">Canlar Tukendi!</div>
+<div class="sp" id="BPT" style="color:#f87171;">0</div>
+<div class="sd" id="BD">Detay</div>
+<span class="btn bmor" onclick="gMenu()">ANA MENU</span>
+<span class="btn bmav" onclick="gKonu()">TEKRAR DENE</span>
+</div>
+</div>
+
+<div class="e" id="E6">
+<div class="ust"><table><tr><td><span class="av" id="A6">?</span><span class="ka" id="K6">-</span></td><td style="text-align:right"><span class="cik" onclick="cikApp()">X OYUNDAN CIK</span></td></tr></table></div>
+<div class="orta">
+<span class="geri" onclick="gMenu()">&#9664; Geri</span><br/>
+<div class="pt">&#127942; Siralama</div>
+<div class="pd">En yuksek puanlar</div>
+<div class="stb" id="SL"></div>
+<div class="salt">
+<span class="lbl">Tum rekorlari silmek icin kod girin:</span>
+<input type="text" id="RK" placeholder="Kod: 0000"/>
+<span class="btn bkrm" onclick="silHepsi()">TUMUNU SIL</span>
+<br/><br/>
+<span class="lbl">Belirli kullanicinin rekorunu silmek icin:</span>
+<input type="text" id="RKISIM" placeholder="Kullanici adi"/>
+<input type="text" id="RKOD2" placeholder="Kod: 0000"/>
+<span class="btn bkrm" onclick="silKisi()">KISIYI SIL</span>
+</div>
+</div>
+</div>
+
+<script>
+var U=null,ST=null,SZ=null,QL=[],QI=0,QS=0,QD=0,CV=false,CAN=3,MAXCAN=3;
+
+function dyol(){try{var s=new ActiveXObject("WScript.Shell");var p=s.ExpandEnvironmentStrings("%APPDATA%")+"\\MatQuiz\\";var f=new ActiveXObject("Scripting.FileSystemObject");if(!f.FolderExists(p))f.CreateFolder(p);return p;}catch(e){return "";}}
+function doku(ad){try{var f=new ActiveXObject("Scripting.FileSystemObject");var y=dyol()+ad;if(!f.FileExists(y))return "";var t=f.OpenTextFile(y,1,false);var v=t.ReadAll();t.Close();return v;}catch(e){return "";}}
+function dyaz(ad,ic){try{var f=new ActiveXObject("Scripting.FileSystemObject");var t=f.CreateTextFile(dyol()+ad,true);t.Write(ic);t.Close();}catch(e){}}
+function kulOku(){var d=doku("users.txt");if(!d)return {};var o={},s=d.split("\n");for(var i=0;i<s.length;i++){var r=s[i].replace(/\r/g,"");var p=r.indexOf("|");if(p>0)o[r.substring(0,p)]=r.substring(p+1);}return o;}
+function kulYaz(o){var t="";for(var k in o){if(o.hasOwnProperty(k))t+=k+"|"+o[k]+"\n";}dyaz("users.txt",t);}
+function rekOku(){var d=doku("records.txt");if(!d)return [];var a=[],s=d.split("\n");for(var i=0;i<s.length;i++){var r=s[i].replace(/\r/g,"");var p=r.split("|");if(p.length>=6)a.push({user:p[0],score:parseInt(p[1],10),topic:p[2],diff:p[3],correct:parseInt(p[4],10),total:parseInt(p[5],10)});}return a;}
+function rekYaz(a){var t="";for(var i=0;i<a.length;i++){var r=a[i];t+=r.user+"|"+r.score+"|"+r.topic+"|"+r.diff+"|"+r.correct+"|"+r.total+"\n";}dyaz("records.txt",t);}
+
+function rekorKaydet(puan,konu,zorluk,dogru,toplam){
+var r=rekOku();
+var buldu=false;
+for(var i=0;i<r.length;i++){
+if(r[i].user===U){
+buldu=true;
+if(puan>r[i].score){
+r[i].score=puan;
+r[i].topic=konu;
+r[i].diff=zorluk;
+r[i].correct=dogru;
+r[i].total=toplam;
+}
+break;
+}
+}
+if(!buldu){
+r.push({user:U,score:puan,topic:konu,diff:zorluk,correct:dogru,total:toplam});
+}
+rekYaz(r);
+}
+
+function gs(n){for(var i=0;i<=7;i++){document.getElementById("E"+i).style.display=(i===n)?"block":"none";}}
+function ui(){if(!U)return;var h=U.charAt(0).toUpperCase();for(var i=1;i<=7;i++){var a=document.getElementById("A"+i);if(a)a.innerHTML=h;var k=document.getElementById("K"+i);if(k)k.innerHTML=U;}}
+function stab(t){document.getElementById("MSJ").innerHTML="";document.getElementById("MSJ").className="mesaj";document.getElementById("T0").className=(t===0)?"ak":"";document.getElementById("T1").className=(t===1)?"ak":"";document.getElementById("F0").style.display=(t===0)?"block":"none";document.getElementById("F1").style.display=(t===1)?"block":"none";}
+function giris(){var u=document.getElementById("LU").value.replace(/^\s+|\s+$/g,"");var p=document.getElementById("LP").value;if(!u||!p){msg("Tum alanlari doldurun!",0);return;}var k=kulOku();if(typeof k[u]==="undefined"){msg("Kullanici bulunamadi!",0);return;}if(k[u]!==p){msg("Sifre hatali!",0);return;}U=u;ui();gMenu();}
+function kayit(){var u=document.getElementById("RU").value.replace(/^\s+|\s+$/g,"");var p=document.getElementById("RP").value;var p2=document.getElementById("RP2").value;if(!u||!p||!p2){msg("Tum alanlari doldurun!",0);return;}if(u.length<3){msg("En az 3 karakter!",0);return;}if(p.length<3){msg("Sifre en az 3 karakter!",0);return;}if(p!==p2){msg("Sifreler eslesmiyor!",0);return;}var k=kulOku();if(typeof k[u]!=="undefined"){msg("Bu isim alinmis!",0);return;}k[u]=p;kulYaz(k);msg("Kayit basarili! Giris yapabilirsiniz.",1);document.getElementById("RU").value="";document.getElementById("RP").value="";document.getElementById("RP2").value="";setTimeout(function(){stab(0);},1200);}
+function msg(t,o){var m=document.getElementById("MSJ");m.innerHTML=t;m.className=o?"mesaj ok2":"mesaj hata";}
+function hesapCik(){U=null;document.getElementById("LU").value="";document.getElementById("LP").value="";gs(0);}
+function cikApp(){if(confirm("Oyundan cikmak istiyor musunuz?")){try{window.close();}catch(e){}}}
+function gMenu(){ui();gs(1);}
+
+var KON=[
+{id:"tamsayi",ad:"Tam Sayilarla Islemler",ic:"&#10133;"},
+{id:"rasyonel",ad:"Rasyonel Sayilar",ic:"&#189;"},
+{id:"oran",ad:"Oran ve Oranti",ic:"&#8596;"},
+{id:"yuzde",ad:"Yuzdeler",ic:"&#37;"},
+{id:"cebir",ad:"Cebirsel Ifadeler",ic:"&#120536;"},
+{id:"dogrular",ad:"Dogrular ve Acilar",ic:"&#8737;"},
+{id:"cokgen",ad:"Cokgenler ve Cember",ic:"&#9651;"},
+{id:"veri",ad:"Veri Analizi",ic:"&#128202;"}
+];
+function konad(id){for(var i=0;i<KON.length;i++)if(KON[i].id===id)return KON[i].ad;return id;}
+function gKonu(){ui();gs(2);var h="";for(var i=0;i<KON.length;i++){h+="<div class='kk' onclick=\"secK('"+KON[i].id+"')\"><span class='ki'>"+KON[i].ic+"</span><div class='kn'>"+KON[i].ad+"</div></div>";}document.getElementById("KG").innerHTML=h;}
+function secK(id){ST=id;ui();gs(3);document.getElementById("ZT").innerHTML=konad(id);}
+function canGoster(){var h="";for(var i=0;i<MAXCAN;i++){if(i<CAN)h+="<span style='color:#ef4444'>&#10084;</span> ";else h+="<span style='color:#333'>&#10084;</span> ";}document.getElementById("CANB").innerHTML=h;}
+
+var SH={
+"tamsayi":{
+"easy":[
+{q:"(-3) + 5 isleminin sonucu kactir?",s:["8","2","-8","-2"],c:1},
+{q:"(-7) + (-3) isleminin sonucu kactir?",s:["10","-4","-10","4"],c:2},
+{q:"12 + (-8) isleminin sonucu kactir?",s:["-4","20","4","-20"],c:2},
+{q:"(-6) x 2 isleminin sonucu kactir?",s:["12","-12","-8","8"],c:1},
+{q:"(-4) x (-5) isleminin sonucu kactir?",s:["-20","9","20","-9"],c:2},
+{q:"15 - 20 isleminin sonucu kactir?",s:["5","-5","35","-35"],c:1},
+{q:"(-9) + 9 isleminin sonucu kactir?",s:["18","0","-18","1"],c:1},
+{q:"(-2) x 3 x (-1) isleminin sonucu kactir?",s:["-6","5","6","-5"],c:2},
+{q:"(-10) / 2 isleminin sonucu kactir?",s:["5","-20","-5","20"],c:2},
+{q:"8 + (-3) + (-2) isleminin sonucu kactir?",s:["13","-3","7","3"],c:3},
+{q:"(-1) + (-1) isleminin sonucu kactir?",s:["0","2","-2","1"],c:2},
+{q:"(-5) x 1 isleminin sonucu kactir?",s:["5","-1","-5","1"],c:2}
+],
+"medium":[
+{q:"(-3) x (-4) + (-6) isleminin sonucu kactir?",s:["-6","18","6","-18"],c:2},
+{q:"(-12) / (-3) isleminin sonucu kactir?",s:["-4","4","36","9"],c:1},
+{q:"(-5) x (-5) isleminin sonucu kactir?",s:["-25","25","10","-10"],c:1},
+{q:"-(5 x 5) isleminin sonucu kactir?",s:["25","-25","10","-10"],c:1},
+{q:"(-2) x (-2) x (-2) isleminin sonucu kactir?",s:["8","-8","6","-6"],c:1},
+{q:"(-7) x 3 + 5 isleminin sonucu kactir?",s:["16","-26","-16","26"],c:2},
+{q:"18 / (-6) + 2 isleminin sonucu kactir?",s:["1","-5","-1","5"],c:2},
+{q:"(-4) x (-3) x (-2) isleminin sonucu kactir?",s:["24","-24","12","-12"],c:1},
+{q:"(-15) + 8 - (-3) isleminin sonucu kactir?",s:["4","-4","-20","20"],c:0},
+{q:"(-6) x 5 / (-10) isleminin sonucu kactir?",s:["-3","3","30","-30"],c:1},
+{q:"|(-7) + 3| isleminin sonucu kactir?",s:["-4","10","4","-10"],c:2},
+{q:"(-8) - (-12) isleminin sonucu kactir?",s:["-4","4","20","-20"],c:1},
+{q:"(-1) x (-1) seklinde 10 kere carpilirsa sonuc kactir?",s:["-1","10","1","-10"],c:2},
+{q:"(-20) / 4 + 3 x (-2) isleminin sonucu kactir?",s:["11","-1","-11","1"],c:2},
+{q:"(-3) x 7 + 6 isleminin sonucu kactir?",s:["15","-27","-15","27"],c:2}
+],
+"hard":[
+{q:"(-3) x (-3) x (-3) + 8 isleminin sonucu kactir?",s:["19","-35","-19","35"],c:2},
+{q:"(-5) x (-4) - (-3) x 6 isleminin sonucu kactir?",s:["-38","2","38","-2"],c:2},
+{q:"(16 - 9) x (-1) isleminin sonucu kactir?",s:["7","25","-7","-25"],c:2},
+{q:"(-48) / ((-2) x 3) isleminin sonucu kactir?",s:["-8","24","8","-24"],c:2},
+{q:"(-7) + (-3) x ((-2) + 5) isleminin sonucu kactir?",s:["16","-2","-16","2"],c:2},
+{q:"|(-5) x 3 + 7| isleminin sonucu kactir?",s:["-8","22","8","15"],c:2},
+{q:"(-100) / (-25) + 9 isleminin sonucu kactir?",s:["-13","13","5","-5"],c:1},
+{q:"(-6) x ((-4) + 7) - 10 isleminin sonucu kactir?",s:["28","-8","-28","8"],c:2},
+{q:"((-3) + (-5)) x ((-3) + (-5)) isleminin sonucu kactir?",s:["-64","64","16","-16"],c:1},
+{q:"(-64) / (-8) isleminin sonucu kactir?",s:["-8","32","8","-32"],c:2},
+{q:"(-9) x (-9) - 80 isleminin sonucu kactir?",s:["-1","81","1","0"],c:2},
+{q:"(-2) x (-3) x (-4) x (-1) isleminin sonucu kactir?",s:["-24","24","12","-12"],c:1},
+{q:"(25 - 30) / (-5) isleminin sonucu kactir?",s:["-1","5","1","-5"],c:2},
+{q:"(-7) x 4 + (-3) x (-8) isleminin sonucu kactir?",s:["4","-52","-4","52"],c:2},
+{q:"(-12) / 4 - (-18) / 6 isleminin sonucu kactir?",s:["6","0","-6","3"],c:1},
+{q:"64 - (-32) isleminin sonucu kactir?",s:["-96","32","96","-32"],c:2},
+{q:"(-50) + 30 - (-10) + (-20) isleminin sonucu kactir?",s:["30","-50","-30","50"],c:2},
+{q:"25 - 33 + 8 isleminin sonucu kactir?",s:["50","-50","0","16"],c:2},
+{q:"(-100) + 55 + (-5) isleminin sonucu kactir?",s:["50","-60","-50","60"],c:2},
+{q:"(-8) x (-8) - 60 isleminin sonucu kactir?",s:["-4","124","4","68"],c:2}
+]
+},
+"rasyonel":{
+"easy":[
+{q:"1/2 + 1/4 isleminin sonucu kactir?",s:["2/6","3/4","1/6","2/4"],c:1},
+{q:"3/5 - 1/5 isleminin sonucu kactir?",s:["4/5","2/5","3/10","1/5"],c:1},
+{q:"2/3 + 1/3 isleminin sonucu kactir?",s:["3/6","1","2/6","5/3"],c:1},
+{q:"1/2 x 4 isleminin sonucu kactir?",s:["4","2","1/8","8"],c:1},
+{q:"3/4 - 1/2 isleminin sonucu kactir?",s:["1/2","1/4","2/4","3/8"],c:1},
+{q:"5/6 - 1/6 isleminin sonucu kactir?",s:["6/6","4/6","1/3","5/12"],c:1},
+{q:"2/7 + 3/7 isleminin sonucu kactir?",s:["6/7","5/14","5/7","1/7"],c:2},
+{q:"1/3 x 6 isleminin sonucu kactir?",s:["3","2","1/2","6/3"],c:1},
+{q:"4/5 - 3/5 isleminin sonucu kactir?",s:["7/5","1/5","1/10","7/10"],c:1},
+{q:"1/4 + 1/4 isleminin sonucu kactir?",s:["2/8","1/2","1/8","3/4"],c:1},
+{q:"2/3 x 3 isleminin sonucu kactir?",s:["6","2","1","3/3"],c:1},
+{q:"7/8 - 3/8 isleminin sonucu kactir?",s:["10/8","4/8","1/2","3/8"],c:1}
+],
+"medium":[
+{q:"2/3 + 3/4 isleminin sonucu kactir?",s:["5/7","17/12","5/12","6/7"],c:1},
+{q:"5/6 - 1/3 isleminin sonucu kactir?",s:["4/3","1/2","2/3","1/6"],c:1},
+{q:"(-1/2) + 3/4 isleminin sonucu kactir?",s:["-1/4","1/4","5/4","2/6"],c:1},
+{q:"2/5 x 5/8 isleminin sonucu kactir?",s:["10/40","1/4","2/8","10/13"],c:1},
+{q:"3/4 bolunur 1/2 isleminin sonucu kactir?",s:["3/8","3/2","6/4","1/2"],c:1},
+{q:"(-2/3) x (-3/4) isleminin sonucu kactir?",s:["-1/2","1/2","6/12","-6/12"],c:1},
+{q:"1 - 2/5 isleminin sonucu kactir?",s:["2/5","3/5","-1/5","5/2"],c:1},
+{q:"7/10 + 1/5 isleminin sonucu kactir?",s:["8/15","8/10","9/10","7/15"],c:2},
+{q:"(-3/8) + 5/8 isleminin sonucu kactir?",s:["2/8","1/4","-2/8","8/8"],c:1},
+{q:"4/9 x 3/2 isleminin sonucu kactir?",s:["12/18","2/3","4/6","7/11"],c:1},
+{q:"5/6 bolunur 5/3 isleminin sonucu kactir?",s:["25/18","1/2","3/6","5/2"],c:1},
+{q:"1/3 + 1/4 + 1/6 isleminin sonucu kactir?",s:["3/4","6/13","1/2","7/12"],c:3},
+{q:"(-1/5) - 2/5 isleminin sonucu kactir?",s:["3/5","-3/5","-1/5","1/5"],c:1},
+{q:"2 tam 1/3 sayisinin kesir olarak yazilisi nedir?",s:["5/3","7/3","8/3","6/3"],c:1},
+{q:"9/4 kesrinin tam sayi kismi kactir?",s:["3","2","1","4"],c:1}
+],
+"hard":[
+{q:"(-2/3) + 5/6 - 1/2 isleminin sonucu kactir?",s:["1/3","-1/3","0","1/6"],c:1},
+{q:"(3/4) x (3/4) isleminin sonucu kactir?",s:["6/8","9/16","3/8","9/8"],c:1},
+{q:"(-1/2) x (-1/2) x (-1/2) isleminin sonucu kactir?",s:["1/8","-1/8","-3/8","3/8"],c:1},
+{q:"2/3 bolunur (-4/9) isleminin sonucu kactir?",s:["3/2","-3/2","-8/27","8/27"],c:1},
+{q:"1 - 1/2 + 1/3 - 1/4 isleminin sonucu kactir?",s:["5/12","7/12","1/4","3/4"],c:1},
+{q:"(-5/6) x (12/25) isleminin sonucu kactir?",s:["2/5","-2/5","-60/150","4/5"],c:1},
+{q:"|(-3/4) + 1/2| isleminin sonucu kactir?",s:["5/4","1/4","-1/4","3/4"],c:1},
+{q:"(2/3 + 1/6) x 3/5 isleminin sonucu kactir?",s:["5/6","1/2","3/10","5/10"],c:1},
+{q:"(-7/8) bolunur (-1/4) isleminin sonucu kactir?",s:["-7/2","7/2","7/32","-7/32"],c:1},
+{q:"3/5 - (-2/5) + (-4/5) isleminin sonucu kactir?",s:["-1/5","1/5","9/5","3/5"],c:1},
+{q:"1/4 + 1/9 isleminin sonucu kactir?",s:["2/5","13/36","5/36","1/6"],c:1},
+{q:"5/12 + 3/8 - 1/6 isleminin sonucu kactir?",s:["15/24","5/8","7/24","11/24"],c:1},
+{q:"(-3/5) x (-10/9) x (1/2) isleminin sonucu kactir?",s:["-1/3","1/3","5/9","-5/9"],c:1},
+{q:"2 - 3/4 - 5/8 isleminin sonucu kactir?",s:["3/8","5/8","1/2","7/8"],c:1},
+{q:"(4/7) bolunur (2/7) - 1/3 isleminin sonucu kactir?",s:["1/3","5/3","7/3","2/3"],c:1},
+{q:"1/9 x 9 isleminin sonucu kactir?",s:["-1","1","3","-3"],c:1},
+{q:"1/2 + 2/3 + 3/4 isleminin sonucu kactir?",s:["6/9","23/12","7/12","11/12"],c:1},
+{q:"4/25 - 1/25 isleminin sonucu kactir?",s:["-3/25","3/25","5/25","1/5"],c:1},
+{q:"7/9 - 2/3 + 1/9 isleminin sonucu kactir?",s:["4/9","2/9","1/3","0"],c:1},
+{q:"(5/6 - 1/3) bolunur 1/2 isleminin sonucu kactir?",s:["1/3","1","2/3","3/2"],c:1}
+]
+},
+"oran":{
+"easy":[
+{q:"12 ile 4 un orani en sade haliyle kactir?",s:["1/3","3/1","8/1","4/12"],c:1},
+{q:"a/b = 2/3, a = 6 ise b kactir?",s:["4","9","12","8"],c:1},
+{q:"3/5 = x/15 ise x kactir?",s:["5","9","3","10"],c:1},
+{q:"8 ile 12 nin orani en sade haliyle nedir?",s:["4/6","2/3","8/12","3/2"],c:1},
+{q:"a:b = 1:4, b = 20 ise a kactir?",s:["4","5","10","80"],c:1},
+{q:"15/25 in en sade hali nedir?",s:["5/3","3/5","1/2","15/25"],c:1},
+{q:"x/4 = 6/8 ise x kactir?",s:["6","3","12","2"],c:1},
+{q:"5:10 = ?:20 ise soru isareti kactir?",s:["5","10","15","20"],c:1},
+{q:"a:b = 3:7, a = 9 ise b kactir?",s:["14","21","7","27"],c:1},
+{q:"24/36 nin en sade hali nedir?",s:["3/4","2/3","4/6","24/36"],c:1},
+{q:"6:18 nin en sade hali nedir?",s:["3/1","1/3","6/18","2/6"],c:1},
+{q:"a:b = 2:5, a = 8 ise b kactir?",s:["10","20","16","40"],c:1}
+],
+"medium":[
+{q:"a:b = 2:5, a + b = 35 ise a kactir?",s:["25","10","14","7"],c:1},
+{q:"a:b:c = 1:2:3, toplam 60 ise c kactir?",s:["20","30","10","15"],c:1},
+{q:"3 isci 6 gunde bitirir. 6 isci kac gunde?",s:["6","3","12","2"],c:1},
+{q:"x/3 = 12/9 ise x kactir?",s:["6","4","36","12"],c:1},
+{q:"a:b = 4:3, a - b = 5 ise a kactir?",s:["15","20","4","12"],c:1},
+{q:"2:3 = 8:x ise x kactir?",s:["6","12","16","9"],c:1},
+{q:"Kiz/erkek = 3/2, toplam 25. Kiz sayisi?",s:["10","15","20","5"],c:1},
+{q:"a:b = 5:8, b = 40 ise a kactir?",s:["16","25","30","20"],c:1},
+{q:"60 TL 2:3 oraninda buyuk pay?",s:["24","36","40","30"],c:1},
+{q:"4:x = x:9 ise x kactir?",s:["5","6","36","13"],c:1},
+{q:"120 km 3 saatte gidilirse hiz?",s:["360","40","30","60"],c:1},
+{q:"a:b = 7:3, a + b = 50 ise b?",s:["35","15","21","30"],c:1},
+{q:"8 isci 5 gunde bitirir. 10 isci?",s:["5","4","8","6"],c:1},
+{q:"1 cm = 5 km, 8 cm kac km?",s:["45","40","35","50"],c:1},
+{q:"a:b = 3:4, b:c = 2:5, a:b:c?",s:["3:2:5","3:4:10","6:8:20","3:4:5"],c:1}
+],
+"hard":[
+{q:"a:b = 2:3, b:c = 4:5 ise a:c?",s:["2:5","8:15","6:20","4:15"],c:1},
+{q:"Ters oranti: x=4, y=12. x=6, y?",s:["18","8","6","10"],c:1},
+{q:"2:3:5, toplam 200. c - a?",s:["40","60","80","100"],c:1},
+{q:"3 musluk 4 saatte doldurur. 6 musluk?",s:["3","2","8","1"],c:1},
+{q:"120 TL 2:3:5, en az alan?",s:["36","24","60","12"],c:1},
+{q:"x:y = 5:3, x - y = 14 ise x + y?",s:["28","56","42","35"],c:1},
+{q:"12 isci 15 gunde bitirir. 20 isci?",s:["10","9","8","12"],c:1},
+{q:"x.y = 48, x = 8 ise y?",s:["40","6","56","384"],c:1},
+{q:"A 3 gunde, B 6 gunde. Birlikte?",s:["3","2","4","5"],c:1},
+{q:"180 derece 2:3:4 en buyuk aci?",s:["60","80","40","90"],c:1},
+{q:"5 isci 8 gun 200 m2. 10 isci 4 gun?",s:["400","200","100","300"],c:1},
+{q:"Dogru oranti: x=6, y=9. x=10, y?",s:["12","15","18","20"],c:1},
+{q:"3:5 = (x+1):(x+5) ise x?",s:["4","2","3","5"],c:1},
+{q:"60 km/s 4s. 80 km/s kac s?",s:["5","3","2","6"],c:1},
+{q:"1:2:3:4, toplam 100, d?",s:["30","40","20","10"],c:1},
+{q:"3:7 oraninda fark 24. Buyuk sayi?",s:["18","42","24","56"],c:1},
+{q:"a/b=3/4, b/c=2/3, (a+b)/(b+c)?",s:["5/7","7/10","14/20","1/2"],c:1},
+{q:"a:b=1:3, c:b=2:5, a:b:c?",s:["1:3:2","5:15:6","10:30:12","2:6:3"],c:1},
+{q:"a:b=2:5, a:c=3:4, b:c?",s:["5:4","15:8","10:12","2:3"],c:1},
+{q:"a+b+c=90, a:b=1:2, b:c=3:2, b?",s:["18","36","24","30"],c:1}
+]
+},
+"yuzde":{
+"easy":[
+{q:"%50 si 30 olan sayi kactir?",s:["15","60","80","45"],c:1},
+{q:"200 un %25 i kactir?",s:["25","50","75","100"],c:1},
+{q:"80 in %10 u kactir?",s:["10","8","80","18"],c:1},
+{q:"150 nin %20 si kactir?",s:["15","30","20","35"],c:1},
+{q:"%100 u 40 olan sayinin %50 si?",s:["40","20","10","80"],c:1},
+{q:"60 in %50 si kactir?",s:["60","30","15","45"],c:1},
+{q:"300 un %10 u kactir?",s:["10","30","300","3"],c:1},
+{q:"1/4 yuzde olarak kactir?",s:["%50","%25","%75","%20"],c:1},
+{q:"500 un %1 i kactir?",s:["50","5","1","10"],c:1},
+{q:"%75 i 60 olan sayi kactir?",s:["45","80","90","75"],c:1},
+{q:"400 un %50 si kactir?",s:["100","200","400","40"],c:1},
+{q:"1/2 yuzde olarak kactir?",s:["%25","%50","%75","%100"],c:1}
+],
+"medium":[
+{q:"200 TL ye %30 indirim, yeni fiyat?",s:["170","140","60","130"],c:1},
+{q:"40 tan 15 i kiz. Kiz orani %kac?",s:["40","37.5","35","15"],c:1},
+{q:"120 TL ye %25 zam, yeni fiyat?",s:["145","150","130","155"],c:1},
+{q:"80 den 60 a dustugunde indirim %?",s:["20","25","30","75"],c:1},
+{q:"%40 i 60 olan sayinin %25 i?",s:["25","37.5","40","75"],c:1},
+{q:"250 nin %12 si kactir?",s:["25","30","12","35"],c:1},
+{q:"5000 den 6000 e artis %kac?",s:["10","20","25","15"],c:1},
+{q:"400 TL ye %10 zam sonra %10 indirim?",s:["400","396","440","360"],c:1},
+{q:"3/8 yuzde olarak kactir?",s:["38","37.5","30","35"],c:1},
+{q:"%60 i 90 olan sayinin tamami?",s:["54","150","135","180"],c:1},
+{q:"360 nin %45 i erkek. Kiz sayisi?",s:["162","198","180","200"],c:1},
+{q:"80 sorudan %75 dogru. Dogru sayisi?",s:["75","60","55","65"],c:1},
+{q:"%18 KDV ile 100 TL toplam fiyat?",s:["18","118","82","108"],c:1},
+{q:"640 in %12.5 i kactir?",s:["64","80","128","75"],c:1},
+{q:"4000 TL maas, %15 kira. Kira?",s:["400","600","800","150"],c:1}
+],
+"hard":[
+{q:"%20 zam sonra %20 indirim, net %?",s:["0","-4","-20","4"],c:1},
+{q:"500 TL %10 basit faiz 2 yil?",s:["550","600","610","620"],c:1},
+{q:"%25 artan urun eski 160. Yenisi?",s:["180","200","185","190"],c:1},
+{q:"%30 ind sonra 280 TL. Ilk fiyat?",s:["350","400","380","420"],c:1},
+{q:"10000 nufus %5 artis 2 yil?",s:["11000","11025","10500","10250"],c:1},
+{q:"A, B den %20 buyuk. B, A nin %?",s:["80","83.3","75","120"],c:1},
+{q:"1200 TL kar, %30 kar ise maliyet?",s:["3600","4000","1560","923"],c:1},
+{q:"Art arda %10 ve %20 ind, toplam %?",s:["30","28","27","32"],c:1},
+{q:"%35 i 84 olan sayinin %60 i?",s:["84","144","240","120"],c:1},
+{q:"250 TL %12 zam sonra %12 ind?",s:["250","246.4","280","244"],c:1},
+{q:"%60 kiz, 18 kiz var. Toplam?",s:["28","30","25","36"],c:1},
+{q:"Maliyet 800, %25 karla satis?",s:["900","1000","1200","825"],c:1},
+{q:"Ind li fiyat 180, ind %40. Orjinal?",s:["250","300","320","280"],c:1},
+{q:"%15 KDV dahil 460. KDV siz?",s:["391","400","345","445"],c:1},
+{q:"1000 TL %12 basit faiz 3 yil?",s:["1120","1360","1320","1300"],c:1},
+{q:"3 kez %10 zam, toplam yaklasik %?",s:["30","33.1","31","35"],c:1},
+{q:"A = B nin %150 si. A=75, B?",s:["112.5","50","25","100"],c:1},
+{q:"%8 azalinca 2760 kaldi. Onceki?",s:["2990","3000","3200","2840"],c:1},
+{q:"100 TL %50 zam sonra %50 ind?",s:["100","75","50","125"],c:1},
+{q:"%20 zararla satilan maliyet 500. Satis?",s:["600","400","380","420"],c:1}
+]
+},
+"cebir":{
+"easy":[
+{q:"3x + 2x = ?",s:["6x","5x","x","32x"],c:1},
+{q:"x = 4 ise 2x + 3 = ?",s:["8","11","14","7"],c:1},
+{q:"7a - 3a = ?",s:["10a","4a","21a","a"],c:1},
+{q:"x + 5 = 12 ise x = ?",s:["17","7","5","12"],c:1},
+{q:"2(x + 3) acilirsa?",s:["2x+3","2x+6","x+6","2x+5"],c:1},
+{q:"4x = 20 ise x = ?",s:["80","5","16","24"],c:1},
+{q:"x - 3 = 10 ise x = ?",s:["7","13","30","3"],c:1},
+{q:"5a + 2b + 3a = ?",s:["5a+5b","8a+2b","10ab","8a+3b"],c:1},
+{q:"3 kere 2x = ?",s:["5x","6x","23x","32x"],c:1},
+{q:"x / 2 = 6 ise x = ?",s:["3","12","8","6"],c:1},
+{q:"2x + x = ?",s:["2x","3x","x","2"],c:1},
+{q:"x = 5 ise 3x - 2 = ?",s:["17","13","10","8"],c:1}
+],
+"medium":[
+{q:"3x + 7 = 22 ise x = ?",s:["7","5","29","10"],c:1},
+{q:"2(x-4) + 3 = 11 ise x = ?",s:["5","8","7","4"],c:1},
+{q:"(3x+6)/3 sade hali?",s:["x+6","x+2","3x+2","x+3"],c:1},
+{q:"4x - 2(x+3) = ?",s:["2x+6","2x-6","6x-6","2x-3"],c:1},
+{q:"5x - 3 = 2x + 9 ise x = ?",s:["3","4","6","2"],c:1},
+{q:"x=2 icin x kare + 3x = ?",s:["8","10","14","7"],c:1},
+{q:"3(a+2b) - 2(a+b) = ?",s:["a+6b","a+4b","5a+4b","a+2b"],c:1},
+{q:"2x + 5 = x + 12 ise x = ?",s:["17","7","5","2"],c:1},
+{q:"-3(x - 4) = ?",s:["-3x-12","-3x+12","3x+12","3x-12"],c:1},
+{q:"x/3 + 2 = 5 ise x = ?",s:["1","9","15","21"],c:1},
+{q:"4(x+1) - 2(x-1) = ?",s:["2x+2","2x+6","6x+2","2x+4"],c:1},
+{q:"3x = x + 10 ise x = ?",s:["10","5","3","7"],c:1},
+{q:"a=3 icin 2a kare - a + 1 = ?",s:["22","16","10","19"],c:1},
+{q:"(x+3)(x+2) acilimi?",s:["x2+6x+5","x2+5x+6","x2+5x+5","2x+5"],c:1},
+{q:"2a kare + 3a kare = ?",s:["6a kare","5a kare","5a","6a"],c:1}
+],
+"hard":[
+{q:"3(2x-1) - 2(x+4) = 7, x = ?",s:["3","4.5","5","2"],c:1},
+{q:"x kare - 5x + 6 = 0 kokleri?",s:["1 ve 6","2 ve 3","-2 ve -3","5 ve 1"],c:1},
+{q:"5(x-2) + 3(x+4) = 2x+14, x = ?",s:["3","2","4","1"],c:1},
+{q:"x+y=10, x-y=4, x = ?",s:["3","7","6","4"],c:1},
+{q:"2(3a-b) - 3(a-2b) = ?",s:["3a-4b","3a+4b","9a-4b","3a+2b"],c:1},
+{q:"(x-3)(x+5)=0, x = ?",s:["-3 veya 5","3 veya -5","3 veya 5","-3 veya -5"],c:1},
+{q:"x/2 + x/3 = 5, x = ?",s:["5","6","10","15"],c:1},
+{q:"3x kare - 12 = 0, x = ?",s:["4 veya -4","2 veya -2","6","-3"],c:1},
+{q:"a+b=7, ab=12, a kare+b kare = ?",s:["37","25","49","13"],c:1},
+{q:"2x+3y=12, x=3, y = ?",s:["3","2","4","1"],c:1},
+{q:"|2x-6|=10, x lerin toplami?",s:["10","6","8","16"],c:1},
+{q:"4x-3(2x-5)=-7, x = ?",s:["7","11","4","8"],c:1},
+{q:"x kare+6x+9=0, x = ?",s:["3","-3","-9","9"],c:1},
+{q:"2(x+3)=3(x-1)+2, x = ?",s:["5","7","3","9"],c:1},
+{q:"a=-2, a kup+3a kare-a+5 = ?",s:["15","11","-3","19"],c:1},
+{q:"3x+2y=16, x+2y=8, x = ?",s:["6","4","2","8"],c:1},
+{q:"(a+b) kare=49, ab=10, a kare+b kare?",s:["39","29","59","19"],c:1},
+{q:"(2x+3) kare acilimi?",s:["4x2+6x+9","4x2+12x+9","2x2+12x+9","4x2+9"],c:1},
+{q:"(x+1) kare-(x-1) kare = ?",s:["2x","4x","2","4"],c:1},
+{q:"(2x-1)(x+3)=2x kare+5, x = ?",s:["2","8/5","1","3"],c:1}
+]
+},
+"dogrular":{
+"easy":[
+{q:"Dik aci kac derecedir?",s:["180","90","45","360"],c:1},
+{q:"Dogru aci kac derecedir?",s:["90","180","360","270"],c:1},
+{q:"Butunler iki acinin toplami?",s:["90","180","360","270"],c:1},
+{q:"Tumleri 30 derece olan aci?",s:["150","60","30","120"],c:1},
+{q:"Ucgenin ic acilari toplami?",s:["360","180","270","90"],c:1},
+{q:"Butunleri 110 olan aci?",s:["110","70","80","90"],c:1},
+{q:"Dar aci hangi aralikta?",s:["90-180","0-90","0-180","180-360"],c:1},
+{q:"Genis aci hangi aralikta?",s:["0-90","90-180","180-270","180-360"],c:1},
+{q:"Yondes acilar nasil iliskilidir?",s:["Butunler","Esit","90","Farkli"],c:1},
+{q:"Komsu butunler toplami?",s:["90","180","360","270"],c:1},
+{q:"Tumleri 45 olan aci?",s:["135","45","55","90"],c:1},
+{q:"Tam donusun aci olcusu?",s:["180","360","270","90"],c:1}
+],
+"medium":[
+{q:"Ic ters acilar 3x ve 2x+30. x = ?",s:["15","30","60","45"],c:1},
+{q:"Ucgende 65 ve 75 derece. Ucuncu aci?",s:["50","40","45","60"],c:1},
+{q:"2x+3x+4x = 180. x = ?",s:["30","20","15","25"],c:1},
+{q:"Dis aci 130, ic aci?",s:["130","50","180","30"],c:1},
+{q:"Ikizkenar taban 70, tepe?",s:["70","40","110","80"],c:1},
+{q:"Dortgen ic acilar toplami?",s:["180","360","540","270"],c:1},
+{q:"Z acilari (ic ters) nasil?",s:["Butunler","Esit","Dik","Farkli"],c:1},
+{q:"Dis aci = karsidaki 2 ic acinin?",s:["Farki","Toplami","Yarisi","2 kati"],c:1},
+{q:"3x+2x+x = 180, en buyuk aci?",s:["60","90","30","120"],c:1},
+{q:"Eskenar ucgen her aci?",s:["90","60","45","120"],c:1},
+{q:"35 derecelik acinin dis acisi?",s:["35","145","55","125"],c:1},
+{q:"Besgen ic acilar toplami?",s:["360","540","720","180"],c:1},
+{q:"Butunler, biri 2 kati. Kucuk aci?",s:["90","60","120","45"],c:1},
+{q:"3 kati butn den 30 fazla. Aci?",s:["50","52.5","45","60"],c:1},
+{q:"Tumleri butn yarisina esit. Aci?",s:["45","90","60","30"],c:1}
+],
+"hard":[
+{q:"x, 2x+10, 3x-10 en buyuk aci?",s:["60","80","90","70"],c:1},
+{q:"Kesen 55, ic ayni yon acisi?",s:["55","125","65","135"],c:1},
+{q:"n kenarli ic acilar formulu?",s:["nx180","(n-2)x180","(n-1)x180","(n+2)x180"],c:1},
+{q:"Altigen ic acilar toplami?",s:["1080","720","540","360"],c:1},
+{q:"Duzgun altigen bir ic aci?",s:["135","120","108","150"],c:1},
+{q:"2 dis aci 110, 120. Ucuncusu?",s:["150","130","110","140"],c:1},
+{q:"Ikizkenar tepe 40, taban acilari?",s:["40","70","80","60"],c:1},
+{q:"Duzgun 10-gen bir ic aci?",s:["150","144","135","120"],c:1},
+{q:"Dis acilar toplami?",s:["180","360","540","720"],c:1},
+{q:"Tumler - butunler farki?",s:["0","90","180","45"],c:1},
+{q:"F acilari (dis ters)?",s:["Butunler","Esit","Farkli","90"],c:1},
+{q:"x+(x+20)+(x+40)=180, x?",s:["50","40","60","30"],c:1},
+{q:"Duzgun besgen bir ic aci?",s:["120","108","135","100"],c:1},
+{q:"3 dis aci 3x, 4x, 5x. x?",s:["36","30","24","40"],c:1},
+{q:"7-gen ic acilar toplami?",s:["720","900","1080","540"],c:1},
+{q:"Duzgun 12-gen bir ic aci?",s:["144","150","160","135"],c:1},
+{q:"Butunlerinden 40 az. Aci?",s:["110","70","80","100"],c:1},
+{q:"Dik ucgen 2x ve 3x. x?",s:["20","18","15","30"],c:1},
+{q:"Dis = 4 x ic aci. Ic aci?",s:["45","36","30","40"],c:1},
+{q:"3 paralel 2 kesen kac aci?",s:["12","24","18","8"],c:1}
+]
+},
+"cokgen":{
+"easy":[
+{q:"Kare cevre 40, kenari?",s:["20","10","8","40"],c:1},
+{q:"Dikdortgen 8x5 alani?",s:["26","40","13","80"],c:1},
+{q:"Ucgen t=10 h=6 alani?",s:["60","30","16","20"],c:1},
+{q:"r=7 ise cap?",s:["3.5","14","7","21"],c:1},
+{q:"Kare alan 36, kenari?",s:["9","6","12","18"],c:1},
+{q:"Eskenar cevre 24, kenari?",s:["12","8","6","24"],c:1},
+{q:"Dikdortgen 7,3 cevresi?",s:["10","20","21","42"],c:1},
+{q:"r=10, cap?",s:["5","20","100","30"],c:1},
+{q:"Paralelkenar t=12 h=5 alan?",s:["34","60","17","120"],c:1},
+{q:"Yamuk a=8 c=6 h=4 alan?",s:["48","28","56","24"],c:1},
+{q:"Kare alan 100, kenari?",s:["25","10","50","20"],c:1},
+{q:"Cap 10, yaricap?",s:["10","5","20","2.5"],c:1}
+],
+"medium":[
+{q:"Kare kosegen 10, alan yaklasik?",s:["100","50","25","71"],c:1},
+{q:"r=7, pi=22/7, cember cevresi?",s:["154","44","22","88"],c:1},
+{q:"r=7, pi=22/7, daire alani?",s:["44","154","308","77"],c:1},
+{q:"Dikdortgen alan 48, kenar 6, diger?",s:["42","8","6","12"],c:1},
+{q:"Eskenar kenar 6, cevre?",s:["12","18","36","24"],c:1},
+{q:"Ucgen cevre 30, kenarlar 8,12. Ucuncu?",s:["12","10","8","15"],c:1},
+{q:"Yamuk a=10 c=6 h=5 alan?",s:["80","40","30","50"],c:1},
+{q:"Cap 14, pi=22/7, cevre?",s:["88","44","28","22"],c:1},
+{q:"Dikdortgen 3,4 kosegen?",s:["7","5","12","25"],c:1},
+{q:"Cap 20, pi=3.14, alan?",s:["628","314","200","1256"],c:1},
+{q:"Kare cevre 28, alan?",s:["28","49","56","196"],c:1},
+{q:"Paralelkenar 10,7 cevre?",s:["70","34","17","68"],c:1},
+{q:"Cevre 88, pi=22/7, r?",s:["7","14","28","44"],c:1},
+{q:"Ucgen alan 24, t=8, h?",s:["3","6","16","12"],c:1},
+{q:"Eskenar h=6, kenar yaklasik?",s:["6","6.93","8","12"],c:1}
+],
+"hard":[
+{q:"Daire alan 616, pi=22/7, r?",s:["7","14","28","21"],c:1},
+{q:"Kare alan = cevre. Kenar?",s:["2","4","8","16"],c:1},
+{q:"Yamuk 14,10,5,5 cevre?",s:["24","34","48","29"],c:1},
+{q:"Cevre 44, pi=22/7, alan?",s:["44","154","308","616"],c:1},
+{q:"Dikd cevre 34, alan 60. Kenarlar?",s:["6 ve 10","5 ve 12","4 ve 15","3 ve 20"],c:1},
+{q:"Duzgun altigen cevre 42, kenar?",s:["6","7","42","21"],c:1},
+{q:"5,12,13 ucgen tipi?",s:["Eskenar","Dik ucgen","Ikizkenar","Genis"],c:1},
+{q:"r=21, pi=22/7, cevre?",s:["42","132","1386","66"],c:1},
+{q:"Dik ucgen 6,8 hipotenus?",s:["14","10","48","7"],c:1},
+{q:"Alan 4 kat, r kac kat?",s:["4","2","8","16"],c:1},
+{q:"r=7, pi=22/7, yari daire alan?",s:["154","77","38.5","308"],c:1},
+{q:"Kenarlar 7,10 ucuncu max tam sayi?",s:["17","16","18","10"],c:1},
+{q:"Alan 2 kat, kenar kac kat?",s:["2","kok 2","4","kok 4"],c:1},
+{q:"Cevre 2 kat, alan kac kat?",s:["2","4","8","16"],c:1},
+{q:"Kosegen a, kare alani?",s:["a kare","a kare/2","2a kare","a/2"],c:1},
+{q:"r=14, pi=22/7, yari cember cevre?",s:["44","72","58","36"],c:1},
+{q:"Eskenar a=8, alan yaklasik?",s:["32","27.7","16","64"],c:1},
+{q:"r=7, ayni alan kare kenar yaklasik?",s:["14","12.4","7","10"],c:1},
+{q:"Dikd alan 84, oran 3:4, kisa kenar?",s:["6","7.9","9","12"],c:1},
+{q:"r=10, 90d yay, pi=3.14?",s:["31.4","15.7","62.8","10"],c:1}
+]
+},
+"veri":{
+"easy":[
+{q:"3,5,7,9,11 ortalamasi?",s:["5","7","9","35"],c:1},
+{q:"2,4,4,6,4 modu?",s:["2","4","6","20"],c:1},
+{q:"1,3,5,7,9 medyani?",s:["3","5","7","1"],c:1},
+{q:"10,20,30,40 ortalamasi?",s:["20","25","30","100"],c:1},
+{q:"5,5,10,10,15 medyani?",s:["5","10","15","9"],c:1},
+{q:"8,6,4,2 acikligi?",s:["4","6","8","2"],c:1},
+{q:"3,3,3,3 ortalamasi?",s:["12","3","0","6"],c:1},
+{q:"Mod ne demek?",s:["Ortadaki","En cok tekrar eden","Ortalama","En buyuk"],c:1},
+{q:"1,2,3,4,5,6 medyani?",s:["3","3.5","4","2.5"],c:1},
+{q:"7,8,9 ortalamasi?",s:["7","8","9","24"],c:1},
+{q:"4,8,12 ortalamasi?",s:["4","8","12","24"],c:1},
+{q:"1,1,2,3,3 modu?",s:["2","1 ve 3","1","3"],c:1}
+],
+"medium":[
+{q:"4,7,x,12,15 ort=10, x?",s:["8","12","10","6"],c:1},
+{q:"2,3,3,5,7,7,7,9 mod?",s:["3","7","5","9"],c:1},
+{q:"10 kisi ort 70. 2 cikarsa ort 75. Cikanlarin ort?",s:["60","50","70","45"],c:1},
+{q:"1,4,6,8,11,14 medyan?",s:["6","7","8","4"],c:1},
+{q:"5 sinav ort 80. 6.sinav sonra ort 82. 6.sinav?",s:["82","92","90","80"],c:1},
+{q:"3,5,5,8,8,8,10 mod ve medyan?",s:["Mod5 Med5","Mod8 Med8","Mod8 Med5","Mod5 Med8"],c:1},
+{q:"Aciklik 15, min 5 ise max?",s:["15","20","10","25"],c:1},
+{q:"60,65,70,75,80,85,90,95 medyan?",s:["75","77.5","80","70"],c:1},
+{q:"Ort 6 olan 5 sayi toplami?",s:["6","30","25","35"],c:1},
+{q:"2,4,4,6,8,8,8 aciklik?",s:["4","6","8","2"],c:1},
+{q:"Mod birden fazla olabilir mi?",s:["Hayir","Evet","Sadece 2","Ciftlerde"],c:1},
+{q:"Hepsi ayni ise aciklik?",s:["1","0","Belirsiz","Esit"],c:1},
+{q:"13. kisi eklendi ort degismedi. Notu?",s:["0","Ortalamaya esit","Buyuk","Kucuk"],c:1},
+{q:"20,25,30,35,40,45,50 Q1?",s:["20","25","30","35"],c:1},
+{q:"Agirlikli: 40,60,80 w:1,2,3?",s:["60","66.7","80","53.3"],c:1}
+],
+"hard":[
+{q:"5 sayi ort 50, 3 sayi ort 40. Diger 2 ort?",s:["60","65","55","70"],c:1},
+{q:"Std sapma neyi olcer?",s:["Ortalama","Yayilimi","Medyan","Mod"],c:1},
+{q:"x,x+2,x+4,x+6,x+8 ort 12. x?",s:["10","8","12","6"],c:1},
+{q:"1-100 ortalamasi?",s:["50","50.5","51","100"],c:1},
+{q:"Med=7, mod=5, ort=8. Dagilim?",s:["Sola carpik","Saga carpik","Simetrik","Belirsiz"],c:1},
+{q:"8 kisi ort 170. 180 eklendi. Yeni ort yaklasik?",s:["172","171.1","170","175"],c:1},
+{q:"10,20,30,40,50 varyans?",s:["100","200","250","50"],c:1},
+{q:"Ort 50, std 5. %68 aralik?",s:["40-60","45-55","50-55","35-65"],c:1},
+{q:"Q3 - Q1 neyi verir?",s:["Aciklik","IQR","Medyan","Ortalama"],c:1},
+{q:"10 kisi ort 60. En yuksek cikarsa ort 55. Cikan?",s:["100","105","95","90"],c:1},
+{q:"2,2,3,4,4,5,5,5,6,6 mod medyan?",s:["Mod2 Med5","Mod5 Med4.5","Mod5 Med5","Mod4 Med4"],c:1},
+{q:"Histogram ne gosterir?",s:["Ortalama","Frekans dagilimi","Medyan","Yuzde"],c:1},
+{q:"Pasta %25 kac derece?",s:["25","90","45","180"],c:1},
+{q:"20 kisi ort 75. 5 eklendi ort 72. 5 in ort?",s:["72","60","68","70"],c:1},
+{q:"Medyan avantaji?",s:["Kolay hesap","Asiri degerden etkilenmez","Mode esit","Dagilim"],c:1},
+{q:"5,10,15,20,25,30 IQR?",s:["10","15","20","25"],c:1},
+{q:"A ort80(20kisi) B ort70(30kisi) genel?",s:["75","74","76","72"],c:1},
+{q:"Boxplot kutu?",s:["Min-Max","Q1-Q3 arasi","Ortalama","Mod"],c:1},
+{q:"n kisi ort A. P cikarsa ort?",s:["(nA+P)/(n-1)","(nA-P)/(n-1)","A-P","nA-P"],c:1},
+{q:"2,5,5,7,8,10,12 Q1?",s:["2","5","7","3.5"],c:1}
+]
+}
+};
+
+function sikKaristir(soru){
+var dogru=soru.s[soru.c];
+var siklar=soru.s.slice(0);
+for(var i=siklar.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var tmp=siklar[i];siklar[i]=siklar[j];siklar[j]=tmp;}
+var yeniC=0;
+for(var i=0;i<siklar.length;i++){if(siklar[i]===dogru){yeniC=i;break;}}
+return {q:soru.q,s:siklar,c:yeniC};
+}
+
+function karistir(a){var b=a.slice(0);for(var i=b.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=b[i];b[i]=b[j];b[j]=t;}return b;}
+
+function basla(z){
+SZ=z;var q=SH[ST][z];
+var tmp=karistir(q);
+var c=(z==="easy")?10:((z==="medium")?15:20);
+MAXCAN=(z==="easy")?3:((z==="medium")?2:1);
+CAN=MAXCAN;
+QL=[];
+for(var i=0;i<tmp.length&&i<c;i++){QL.push(sikKaristir(tmp[i]));}
+QI=0;QS=0;QD=0;CV=false;ui();gs(4);soruCiz();
+}
+
+function soruCiz(){
+var t=QL.length,q=QL[QI];CV=false;
+document.getElementById("QP").innerHTML="Soru "+(QI+1)+" / "+t;
+document.getElementById("QSC").innerHTML="Puan: "+QS;
+document.getElementById("QF").style.width=Math.round((QI/t)*100)+"%";
+document.getElementById("QQ").innerHTML=q.q;
+canGoster();
+var hr=["A","B","C","D"],h="";
+for(var i=0;i<q.s.length;i++){h+="<div class='qo' onclick='tik(this,"+i+","+q.c+")'><b>"+hr[i]+")</b> "+q.s[i]+"</div>";}
+document.getElementById("QO").innerHTML=h;
+}
+
+function tik(el,s,c){
+if(CV)return;CV=true;
+var d=document.getElementById("QO").getElementsByTagName("div");
+for(var i=0;i<d.length;i++){d[i].className="qo k";if(i===c)d[i].className="qo d";}
+if(s===c){el.className="qo d";var p=(SZ==="easy")?5:((SZ==="medium")?10:15);QS+=p;QD++;}
+else{el.className="qo y";CAN--;canGoster();}
+document.getElementById("QSC").innerHTML="Puan: "+QS;
+setTimeout(function(){
+if(CAN<=0){canBitti();return;}
+QI++;
+if(QI>=QL.length){sonucEkrani();}
+else{soruCiz();}
+},1200);
+}
+
+function canBitti(){
+ui();gs(7);
+var zn=(SZ==="easy")?"Kolay":((SZ==="medium")?"Orta":"Zor");
+document.getElementById("BPT").innerHTML=QS+" PUAN";
+document.getElementById("BD").innerHTML=QD+"/"+(QI+1)+" dogru<br/>"+konad(ST)+" - "+zn+"<br/>Canlariniz tukendi!";
+rekorKaydet(QS,konad(ST),zn,QD,QI+1);
+}
+
+function sonucEkrani(){
+ui();gs(5);var t=QL.length,y=Math.round((QD/t)*100);
+var e="",b="";
+if(y>=90){e="&#127942;";b="MUKEMMEL!";}
+else if(y>=70){e="&#11088;";b="HARIKA!";}
+else if(y>=50){e="&#128170;";b="IYI!";}
+else{e="&#128172;";b="DAHA COK CALIS!";}
+document.getElementById("RE").innerHTML=e;
+document.getElementById("RH").innerHTML=b;
+document.getElementById("RPT").innerHTML=QS+" PUAN";
+var zn=(SZ==="easy")?"Kolay":((SZ==="medium")?"Orta":"Zor");
+document.getElementById("RD").innerHTML=QD+"/"+t+" dogru (%"+y+")<br/>"+konad(ST)+" - "+zn+"<br/>Kalan can: "+CAN;
+rekorKaydet(QS,konad(ST),zn,QD,t);
+}
+
+function gSira(){
+ui();gs(6);var r=rekOku();r.sort(function(a,b){return b.score-a.score;});
+var h="<table><tr><th class='sn'>#</th><th class='sa'>KULLANICI</th><th class='st2'>KONU</th><th class='sp2'>PUAN</th></tr>";
+if(r.length===0)h+="<tr><td colspan='4' class='sbos'>Henuz rekor yok</td></tr>";
+var m=["&#129351;","&#129352;","&#129353;"];var mx=r.length>25?25:r.length;
+for(var i=0;i<mx;i++){var s=(i<3)?m[i]:(i+1);
+h+="<tr><td class='sn'>"+s+"</td><td class='sa'>"+r[i].user+"</td><td class='st2'>"+r[i].topic+" ("+r[i].diff+")</td><td class='sp2'>"+r[i].score+"</td></tr>";}
+h+="</table>";document.getElementById("SL").innerHTML=h;
+document.getElementById("RK").value="";document.getElementById("RKISIM").value="";document.getElementById("RKOD2").value="";
+}
+
+function silHepsi(){
+if(document.getElementById("RK").value==="0000"){rekYaz([]);gSira();alert("Tum rekorlar silindi!");}
+else{alert("Yanlis kod!");}
+}
+
+function silKisi(){
+var isim=document.getElementById("RKISIM").value.replace(/^\s+|\s+$/g,"");
+var kod=document.getElementById("RKOD2").value;
+if(!isim){alert("Kullanici adi girin!");return;}
+if(kod!=="0000"){alert("Yanlis kod!");return;}
+var r=rekOku();var yeni=[];var buldu=false;
+for(var i=0;i<r.length;i++){if(r[i].user!==isim)yeni.push(r[i]);else buldu=true;}
+if(!buldu){alert("Bu isimde rekor bulunamadi!");return;}
+rekYaz(yeni);gSira();alert(isim+" kullanicisinin rekorlari silindi!");
+}
+
+gs(0);
+</script>
+</body>
+</html>
